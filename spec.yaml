@@ -6,7 +6,7 @@ services:
     source_dir: .
     github:
       branch: master
-      deploy_on_push: false
+      deploy_on_push: true
       repo: zakia98/zero2prod
     health_check:
       http_path: /health
