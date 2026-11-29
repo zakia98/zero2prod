@@ -4,7 +4,8 @@ GET http://localhost:8000/health
 
 ###
 
-POST http://127.0.0.1:8000/subscriptions
+POST http://zero2prod-unqcc.ondigitalocean.app/subscriptions
 Content-Type: application/x-www-form-urlencoded
 
-name=Ameen&email=ameen4@test.com
+name = Ameen &
+email = ameen4@test.com
