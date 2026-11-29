@@ -1,6 +1,6 @@
 
 ### GET request to hello world endpoint
-GET http://localhost:8000/health
+GET http://{{hostname}}:{{port}}/health
 
 ###
 
