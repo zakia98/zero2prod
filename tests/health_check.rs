@@ -139,19 +139,26 @@ async fn subscribe_returns_a_400_when_fields_are_present_but_invalid() {
     let test_app = spawn_app().await;
     let client = reqwest::Client::new();
 
-    let body = "name=&email=ursula_le_guin@test.com";
-    let response = client
-        .post(&format!("{}/subscriptions", &test_app.address))
-        .header("Content-Type", "application/x-www-form-urlencoded")
-        .body(body)
-        .send()
-        .await
-        .expect("Failed to execute request.");
+    let test_cases = vec![
+        ("name=Pen%2Guin&email=", "blank email"),
+        ("name=Pen%2Guin&email=something", "missing domain"),
+        ("name=&email=something@test.com", "empty name"),
+    ];
 
-    assert_eq!(
-        400,
-        response.status().as_u16(),
-        "The API did not fail with 400 Bad request when the payload was {}",
-        response.status()
-    );
+    for (invalid_body, error_message) in test_cases {
+        let response = client
+            .post(&format!("{}/subscriptions", &test_app.address))
+            .header("Content-Type", "application/x-www-form-urlencoded")
+            .body(invalid_body)
+            .send()
+            .await
+            .expect("Failed to execute request.");
+
+        assert_eq!(
+            400,
+            response.status().as_u16(),
+            "The API did not fail with 400 Bad request when the payload was {}",
+            error_message
+        );
+    }
 }
