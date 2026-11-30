@@ -6,5 +6,7 @@ database:
   database_name: "newsletter"
 application:
   port: 8000
-
+email_client:
+  base_client: "localhost"
+  sender_email: "test@gmail.com"
 
