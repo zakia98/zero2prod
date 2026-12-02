@@ -7,6 +7,8 @@ database:
 application:
   port: 8000
 email_client:
-  base_client: "localhost"
+  base_url: "http://localhost"
   sender_email: "test@gmail.com"
+  authorization_token: 'my-super-secret-token'
+  timeout: 10000
 

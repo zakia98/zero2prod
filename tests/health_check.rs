@@ -36,11 +36,18 @@ async fn spawn_app() -> TestApp {
     configuration.database.database_name = Uuid::new_v4().to_string();
     let connection_pool = configure_database(&configuration.database).await;
 
+    let timeout = configuration.email_client.timeout();
+
     let sender = configuration
         .email_client
         .sender()
         .expect("Incompatible sender email");
-    let email_client = email_client::EmailClient::new(configuration.email_client.base_url, sender);
+    let email_client = email_client::EmailClient::new(
+        configuration.email_client.base_url,
+        sender,
+        configuration.email_client.authorization_token,
+        timeout,
+    );
 
     let server =
         run(listener, connection_pool.clone(), email_client).expect("Failed to bind address");
