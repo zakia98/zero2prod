@@ -10,5 +10,5 @@ email_client:
   base_url: "http://localhost"
   sender_email: "test@gmail.com"
   authorization_token: 'my-super-secret-token'
-  timeout: 10000
+  timeout_ms: 10000
 
