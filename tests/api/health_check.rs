@@ -9,7 +9,7 @@ async fn health_check_works() {
     dbg!(&format!("{}/health", &test_app.address));
 
     let response = client
-        .get(&format!("http://{}/health", &test_app.address))
+        .get(&format!("{}/health", &test_app.address))
         .send()
         .await
         .expect("Failed to execute request.");
