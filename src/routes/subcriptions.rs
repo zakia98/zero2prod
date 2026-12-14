@@ -50,6 +50,13 @@ pub async fn subscribe(
 
     let subscription_token = generate_subscription_token();
 
+    if store_token(&pool, subscriber_id, &subscription_token)
+        .await
+        .is_err()
+    {
+        return HttpResponse::InternalServerError().finish();
+    }
+
     if send_confirmation_email(
         &email_client,
         new_subscriber,
